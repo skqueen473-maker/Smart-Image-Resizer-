@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Image Resizer — Resize & Compress Images Free</title>
+<meta name="description" content="Resize, compress and convert images to JPG, PNG or WebP right in your browser. Free, no login, no upload — your images never leave your device.">
+<meta name="theme-color" content="#2563eb">
+<style>
+  :root{
+    --blue:#2563eb;
+    --blue-dark:#1d4ed8;
+    --blue-soft:#eff4ff;
+    --blue-line:#c7d2fe;
+    --ink:#0f172a;
+    --ink-2:#475569;
+    --ink-3:#64748b;
+    --line:#e5e7eb;
+    --line-2:#eef1f6;
+    --bg:#ffffff;
+    --ok:#0f9d58;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,24,40,.06), 0 8px 24px -12px rgba(16,24,40,.14);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- header ---------- */
+  header.site{border-bottom:1px solid var(--line-2);background:#fff}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+  .mark{
+    width:40px;height:40px;border-radius:12px;flex:0 0 auto;
+    background:linear-gradient(140deg,#3b82f6,#1d4ed8);
+    display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(37,99,235,.7);
+  }
+  .brand-name{font-weight:700;font-size:17px;letter-spacing:-.01em;line-height:1.2}
+  .brand-tag{font-size:12px;color:var(--ink-3);line-height:1.2}
+  .pill{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12.5px;font-weight:600;color:var(--blue-dark);
+    background:var(--blue-soft);border:1px solid var(--blue-line);
+    padding:7px 12px;border-radius:999px;white-space:nowrap;
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--ok);display:inline-block}
+
+  /* ---------- hero ---------- */
+  .hero{padding:36px 0 8px;text-align:center}
+  h1{font-size:32px;line-height:1.2;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+  h1 span{color:var(--blue)}
+  .sub{margin:0 auto;max-width:600px;color:var(--ink-2);font-size:15.5px}
+
+  /* ---------- cards ---------- */
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
+  .card-pad{padding:20px}
+
+  /* ---------- dropzone ---------- */
+  .dz{
+    margin-top:26px;border:2px dashed var(--blue-line);border-radius:var(--radius);
+    background:linear-gradient(180deg,#f8faff,#fff);
+    padding:44px 20px;text-align:center;transition:border-color .15s, background .15s, transform .15s;
+  }
+  .dz.drag{border-color:var(--blue);background:var(--blue-soft);transform:scale(.997)}
+  .dz-icon{
+    width:56px;height:56px;margin:0 auto 14px;border-radius:16px;background:var(--blue-soft);
+    border:1px solid var(--blue-line);display:grid;place-items:center;color:var(--blue)
+  }
+  .dz h2{margin:0 0 6px;font-size:18px;font-weight:700;letter-spacing:-.01em}
+  .dz p{margin:0 0 18px;color:var(--ink-3);font-size:14px}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font:inherit;font-weight:600;font-size:15px;line-height:1;
+    padding:13px 22px;border-radius:11px;border:1px solid transparent;
+    cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s,color .15s,transform .06s,box-shadow .15s;
+    min-height:46px;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible{outline:3px solid rgba(37,99,235,.35);outline-offset:2px}
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 16px -8px rgba(37,99,235,.9)}
+  .btn-primary:hover{background:var(--blue-dark)}
+  .btn-primary:disabled{background:#c9d6f5;color:#fff;box-shadow:none;cursor:not-allowed}
+  .btn-ghost{background:#fff;color:var(--ink-2);border-color:var(--line)}
+  .btn-ghost:hover{border-color:#cbd5e1;color:var(--ink)}
+  .btn-sm{font-size:14px;padding:10px 16px;min-height:40px;border-radius:10px}
+
+  /* ---------- workspace ---------- */
+  #workspace{display:none;margin-top:26px}
+  #workspace.on{display:block}
+
+  .previews{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .pcard{overflow:hidden;display:flex;flex-direction:column}
+  .phead{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 16px;border-bottom:1px solid var(--line-2);
+  }
+  .plabel{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+  .pbadge{font-size:12px;font-weight:600;color:var(--blue-dark);background:var(--blue-soft);border:1px solid var(--blue-line);padding:3px 9px;border-radius:999px}
+  .pbadge.save{color:#0b6b3d;background:#e9f8f0;border-color:#bde9d0}
+  .stage{
+    position:relative;background-color:#f8fafc;flex:1;
+    background-image:
+      linear-gradient(45deg,#eef2f7 25%,transparent 25%,transparent 75%,#eef2f7 75%),
+      linear-gradient(45deg,#eef2f7 25%,transparent 25%,transparent 75%,#eef2f7 75%);
+    background-size:16px 16px;background-position:0 0,8px 8px;
+    display:grid;place-items:center;min-height:240px;padding:10px;
+  }
+  .stage img{max-width:100%;max-height:300px;width:auto;height:auto;display:block;border-radius:6px;box-shadow:0 4px 18px -8px rgba(15,23,42,.35)}
+  .pmeta{padding:10px 16px;font-size:13px;color:var(--ink-3);border-top:1px solid var(--line-2);display:flex;flex-wrap:wrap;gap:4px 10px}
+  .pmeta b{color:var(--ink);font-weight:600}
+
+  /* ---------- controls ---------- */
+  .controls{margin-top:18px}
+  .ctl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line-2)}
+  .ctl-title{font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .fields{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:20px}
+  .field{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .field label{font-size:12.5px;font-weight:600;color:var(--ink-2);letter-spacing:.01em}
+  input[type="number"],select{
+    font:inherit;font-size:15px;font-weight:600;color:var(--ink);
+    width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;
+    min-height:44px;
+  }
+  input[type="number"]:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+  select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+  input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type="number"]{-moz-appearance:textfield}
+  .hint{font-size:12px;color:var(--ink-3);margin-top:-2px}
+
+  .row-aspect{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 20px 18px;flex-wrap:wrap}
+  .switch{display:inline-flex;align-items:center;gap:11px;cursor:pointer;user-select:none;font-size:14.5px;font-weight:600;color:var(--ink-2);min-height:40px}
+  .switch{position:relative}
+  .switch input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+  .track{width:44px;height:26px;border-radius:999px;background:#cbd5e1;position:relative;transition:background .16s;flex:0 0 auto}
+  .track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.3);transition:transform .16s}
+  .switch input:checked + .track{background:var(--blue)}
+  .switch input:checked + .track::after{transform:translateX(18px)}
+  .switch input:focus-visible + .track{outline:3px solid rgba(37,99,235,.35);outline-offset:2px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    font:inherit;font-size:13.5px;font-weight:600;color:var(--blue-dark);
+    background:var(--blue-soft);border:1px solid var(--blue-line);
+    padding:8px 13px;border-radius:999px;cursor:pointer;min-height:38px;
+    transition:background .14s,color .14s,border-color .14s;
+  }
+  .chip:hover{background:#e0e9ff}
+  .chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+  .quality-wrap{padding:0 20px 20px;border-top:1px solid var(--line-2);margin-top:0;padding-top:18px}
+  .q-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+  .q-head label{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+  .q-val{font-size:14px;font-weight:700;color:var(--blue-dark)}
+  input[type="range"]{
+    -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;
+    background:linear-gradient(90deg,var(--blue) var(--fill,82%),#e2e8f0 var(--fill,82%));outline:none;margin:0;
+  }
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;
+    border:2px solid var(--blue);box-shadow:0 2px 6px rgba(15,23,42,.2);cursor:pointer;
+  }
+  input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--blue);cursor:pointer}
+  input[type="range"]:disabled{opacity:.45;cursor:not-allowed}
+  .q-scale{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-3);margin-top:6px}
+  .seg{display:inline-flex;background:#f1f5f9;border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px}
+  .seg-btn{font:inherit;font-size:13px;font-weight:600;color:var(--ink-2);background:transparent;border:0;padding:8px 13px;border-radius:8px;cursor:pointer;min-height:36px;transition:background .14s,color .14s}
+  .seg-btn:hover{color:var(--ink)}
+  .seg-btn.on{background:#fff;color:var(--blue-dark);box-shadow:0 1px 3px rgba(15,23,42,.14)}
+  .seg-btn:focus-visible{outline:3px solid rgba(37,99,235,.35);outline-offset:1px}
+  .target-row{display:flex;gap:10px;align-items:center}
+  .target-row input{flex:1 1 auto;min-width:0}
+  .target-row select{flex:0 0 96px}
+  .fit-line{font-size:13px;font-weight:600;color:var(--blue-dark);margin-top:10px;min-height:18px}
+  .fit-line.warn{color:#b42318;font-weight:500}
+
+  /* ---------- download bar ---------- */
+  .bar{
+    margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:16px 20px;flex-wrap:wrap;
+  }
+  .bar-info{font-size:13.5px;color:var(--ink-2);min-width:0}
+  .bar-info strong{color:var(--ink);font-weight:700}
+  .bar-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .bar-actions .btn-primary{min-width:200px}
+  .bar-hint{flex:1 0 100%;font-size:12.5px;color:var(--ink-3);margin-top:2px;line-height:1.5}
+  .bar-hint a{color:var(--blue-dark);font-weight:600;text-decoration:underline;cursor:pointer}
+
+  /* ---------- save panel (works when a browser blocks downloads) ---------- */
+  .sheet{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+  .sheet[hidden]{display:none}
+  .sheet-box{background:#fff;border-radius:18px;max-width:520px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 24px 60px -20px rgba(15,23,42,.6)}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line-2)}
+  .sheet-head strong{font-size:15.5px}
+  .sheet-tip{margin:0;padding:14px 18px 0;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+  .sheet-imgwrap{padding:14px 18px;text-align:center;background:#f8fafc;margin:14px 18px;border-radius:12px;border:1px solid var(--line-2)}
+  .sheet-imgwrap img{max-width:100%;max-height:44vh;border-radius:8px;display:block;margin:0 auto;-webkit-touch-callout:default}
+  .sheet-actions{display:flex;gap:10px;padding:0 18px 18px;flex-wrap:wrap}
+  .sheet-actions .btn{flex:1 1 auto}
+
+  /* ---------- notices ---------- */
+  .notice{
+    display:none;margin-top:14px;padding:12px 16px;border-radius:12px;font-size:14px;
+    background:#fff5f5;border:1px solid #fecaca;color:#b42318;
+  }
+  .notice.on{display:block}
+  .fatal{
+    display:none;margin:16px 0 0;padding:14px 16px;border-radius:12px;font-size:14px;line-height:1.5;
+    background:#fff5f5;border:1px solid #fecaca;color:#b42318;word-break:break-word;
+  }
+  .fatal.on{display:block}
+  .busy{opacity:.6;pointer-events:none}
+
+  /* ---------- features ---------- */
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0 10px}
+  .feat{border:1px solid var(--line-2);border-radius:14px;padding:16px 18px;background:#fff}
+  .feat h3{margin:0 0 4px;font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+  .feat p{margin:0;font-size:13px;color:var(--ink-3);line-height:1.45}
+  .feat .fi{color:var(--blue);margin-bottom:8px;display:block}
+
+  /* ---------- footer ---------- */
+  footer.site{border-top:1px solid var(--line-2);margin-top:34px;padding:22px 0 30px}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+  .stamp{font-size:11.5px;color:#94a3b8;letter-spacing:.02em}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:820px){
+    .fields{grid-template-columns:repeat(2,1fr)}
+    .features{grid-template-columns:1fr 1fr}
+    .previews{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    h1{font-size:25px}
+    .sub{font-size:14.5px}
+    .hero{padding:26px 0 4px}
+    .head{padding:14px 0}
+    .brand-tag{display:none}
+    .pill{font-size:11.5px;padding:6px 10px}
+    .dz{padding:34px 16px;margin-top:20px}
+    .previews{grid-template-columns:1fr}
+    .stage{min-height:190px}
+    .stage img{max-height:230px}
+    .fields{grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+    .row-aspect{padding:0 16px 16px;gap:10px}
+    .quality-wrap{padding:16px}
+    .ctl-head{padding:14px 16px}
+    .features{grid-template-columns:1fr}
+    .bar{padding:14px 16px}
+    .bar-actions{width:100%}
+    .bar-actions .btn{flex:1 1 auto;min-width:0}
+    .card-pad{padding:16px}
+  }
+</style>
+<script>
+/* Boot watchdog + visible error reporting.
+   If anything below fails to load or run, the reason is printed on the page
+   instead of the page silently doing nothing. */
+(function () {
+  function show(msg) {
+    var b = document.getElementById("fatal");
+    if (!b) { document.addEventListener("DOMContentLoaded", function () { show(msg); }); return; }
+    b.textContent = msg;
+    b.classList.add("on");
+  }
+  window.__showFatal = show;
+  window.addEventListener("error", function (e) {
+    if (!e || !e.message) return;
+    show("Script error: " + e.message + " (line " + (e.lineno || "?") + "). Please send this text.");
+  });
+  window.addEventListener("unhandledrejection", function (e) {
+    var r = e && e.reason;
+    show("Script error: " + ((r && r.message) || r || "unknown") + ". Please send this text.");
+  });
+  window.addEventListener("load", function () {
+    setTimeout(function () {
+      if (!window.__appReady) {
+        show("The page script did not start. This usually means the HTML file is incomplete (copy was cut short) or JavaScript is blocked. Reload the original downloaded file, or send me this message.");
+      }
+    }, 1500);
+  });
+})();
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap head">
+    <a class="brand" href="#" onclick="return false">
+      <span class="mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">Smart Image Resizer</span><br>
+        <span class="brand-tag">Resize · Compress · Convert</span>
+      </span>
+    </a>
+    <span class="pill"><span class="dot"></span> Free · No login</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <noscript>
+    <div class="fatal on" style="display:block">
+      JavaScript is switched off in this browser, so resizing cannot run. Turn JavaScript on for this page and reload.
+    </div>
+  </noscript>
+  <div class="fatal" id="fatal" role="alert"></div>
+
+  <section class="hero">
+    <h1>Resize and compress images <span>in seconds</span></h1>
+    <p class="sub">Set an exact width and height, keep the aspect ratio, control quality and download as JPG, PNG or WebP. Everything runs in your browser — your images are never uploaded.</p>
+  </section>
+
+  <div class="notice" id="notice" role="alert"></div>
+
+  <!-- ---------- upload ---------- -->
+  <section id="upload">
+    <div class="dz" id="dz">
+      <div class="dz-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-4.5-4.5L7 20"/>
+        </svg>
+      </div>
+      <h2>Drop an image here</h2>
+      <p>JPG, PNG, WebP or GIF · up to 25 MB · iPhone HEIC is not supported by browsers</p>
+      <button class="btn btn-primary" id="pick" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M6 10l6-6 6 6"/><path d="M4 20h16"/></svg>
+        Choose image
+      </button>
+      <input type="file" id="file" accept="image/*" hidden>
+    </div>
+  </section>
+
+  <!-- ---------- workspace ---------- -->
+  <section id="workspace">
+    <div class="previews">
+      <div class="card pcard">
+        <div class="phead"><span class="plabel">Before</span><span class="pbadge" id="beforeBadge">Original</span></div>
+        <div class="stage"><img id="beforeImg" alt="Original image preview"></div>
+        <div class="pmeta" id="beforeMeta"></div>
+      </div>
+      <div class="card pcard">
+        <div class="phead"><span class="plabel">After</span><span class="pbadge" id="afterBadge">Resized</span></div>
+        <div class="stage"><img id="afterImg" alt="Resized image preview"></div>
+        <div class="pmeta" id="afterMeta"></div>
+      </div>
+    </div>
+
+    <div class="card controls">
+      <div class="ctl-head">
+        <span class="ctl-title">Resize settings</span>
+        <button class="btn btn-ghost btn-sm" id="reset" type="button">Reset</button>
+      </div>
+
+      <div class="fields">
+        <div class="field">
+          <label for="w">Width (px)</label>
+          <input type="number" id="w" min="1" max="16384" step="1" inputmode="numeric" value="1200">
+        </div>
+        <div class="field">
+          <label for="h">Height (px)</label>
+          <input type="number" id="h" min="1" max="16384" step="1" inputmode="numeric" value="800">
+        </div>
+        <div class="field">
+          <label for="fmt">Format</label>
+          <select id="fmt">
+            <option value="image/jpeg">JPG</option>
+            <option value="image/png">PNG</option>
+            <option value="image/webp">WebP</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qnum" id="qLabel">Quality</label>
+          <input type="number" id="qnum" min="10" max="100" step="1" inputmode="numeric" value="82">
+        </div>
+      </div>
+
+      <div class="row-aspect">
+        <label class="switch" for="lock">
+          <input type="checkbox" id="lock" checked>
+          <span class="track"></span>
+          <span>Maintain aspect ratio</span>
+        </label>
+        <div class="chips" id="chips">
+          <button class="chip" type="button" data-pct="100">100%</button>
+          <button class="chip" type="button" data-pct="75">75%</button>
+          <button class="chip on" type="button" data-pct="50">50%</button>
+          <button class="chip" type="button" data-pct="25">25%</button>
+        </div>
+      </div>
+
+      <div class="quality-wrap">
+        <div class="q-head">
+          <div class="seg" id="modeSeg" role="tablist" aria-label="Compression mode">
+            <button class="seg-btn on" type="button" data-mode="quality" role="tab" aria-selected="true">Quality</button>
+            <button class="seg-btn" type="button" data-mode="size" role="tab" aria-selected="false">Target file size</button>
+          </div>
+          <span class="q-val" id="qVal">82%</span>
+        </div>
+
+        <div id="qualityBox">
+          <input type="range" id="q" min="10" max="100" step="1" value="82">
+          <div class="q-scale"><span>Smaller file</span><span>Better quality</span></div>
+          <div class="hint" id="qHint" style="margin-top:8px">Lower quality means a smaller file. PNG is lossless, so this setting only applies to JPG and WebP.</div>
+        </div>
+
+        <div id="targetBox" hidden>
+          <div class="target-row">
+            <input type="number" id="tsize" min="1" step="0.1" inputmode="decimal" value="100" aria-label="Target file size">
+            <select id="tunit" aria-label="Target size unit">
+              <option value="1024">KB</option>
+              <option value="1048576">MB</option>
+            </select>
+          </div>
+          <div class="hint" style="margin-top:8px">Type the size you want the file to be. The tool lowers quality to fit it, and if that is not enough it shrinks the width and height too.</div>
+          <div class="fit-line" id="fitLine"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card bar">
+      <div class="bar-info" id="barInfo">Preparing…</div>
+      <div class="bar-actions">
+        <button class="btn btn-ghost" id="again" type="button">New image</button>
+        <button class="btn btn-ghost" id="dl" type="button" disabled>Download file</button>
+        <button class="btn btn-primary" id="saveBtn" type="button" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M6 12l6 6 6-6"/><path d="M4 20h16"/></svg>
+          Save to device
+        </button>
+      </div>
+      <div class="bar-hint" id="dlHint" hidden>
+        <span id="dlName"></span> If it did not appear in your Downloads, <a id="openImg">open the save panel</a>.
+      </div>
+    </div>
+  </section>
+
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-head">
+        <strong id="sheetTitle">Save your image</strong>
+        <button class="btn btn-ghost btn-sm" id="sheetClose" type="button">Close</button>
+      </div>
+      <p class="sheet-tip">Press and hold the picture below, then choose <b>Download image</b> or <b>Save image</b>. On a computer, right-click the picture → <b>Save image as</b>.</p>
+      <div class="sheet-imgwrap"><img id="sheetImg" alt="Your resized image"></div>
+      <div class="sheet-actions">
+        <a class="btn btn-primary" id="sheetOpen" target="_blank" rel="noopener">Open in a new tab</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feat">
+      <span class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6"/><path d="M20 10h-6V4"/><path d="M14 10l7-7"/><path d="M3 21l7-7"/></svg></span>
+      <h3>Exact width &amp; height</h3>
+      <p>Type any pixel size, or scale to 25 / 50 / 75 / 100% in one tap.</p>
+    </div>
+    <div class="feat">
+      <span class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 10l7-7 7 7"/><path d="M5 14l7 7 7-7"/></svg></span>
+      <h3>Compress &amp; convert</h3>
+      <p>Type the file size you want in KB or MB — quality is tuned to fit it.</p>
+    </div>
+    <div class="feat">
+      <span class="fi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
+      <h3>Private by design</h3>
+      <p>No upload, no account, no watermark. Images stay on your device.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <span>Smart Image Resizer — free to use, no login needed.</span>
+    <span class="stamp">v2.4 · build 2026-12-05</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  var els = {
+    dz: $("dz"), pick: $("pick"), file: $("file"),
+    upload: $("upload"), workspace: $("workspace"),
+    beforeImg: $("beforeImg"), afterImg: $("afterImg"),
+    beforeMeta: $("beforeMeta"), afterMeta: $("afterMeta"),
+    beforeBadge: $("beforeBadge"), afterBadge: $("afterBadge"),
+    w: $("w"), h: $("h"), fmt: $("fmt"), q: $("q"), qnum: $("qnum"), qVal: $("qVal"), qHint: $("qHint"),
+    modeSeg: $("modeSeg"), qualityBox: $("qualityBox"), targetBox: $("targetBox"),
+    tsize: $("tsize"), tunit: $("tunit"), fitLine: $("fitLine"), qLabel: $("qLabel"),
+    lock: $("lock"), chips: $("chips"), reset: $("reset"), again: $("again"),
+    dl: $("dl"), barInfo: $("barInfo"), notice: $("notice"),
+    dlHint: $("dlHint"), openImg: $("openImg"), dlName: $("dlName"),
+    sheet: $("sheet"), sheetImg: $("sheetImg"), sheetClose: $("sheetClose"),
+    sheetOpen: $("sheetOpen"), saveBtn: $("saveBtn")
+  };
+
+  var MAX_DIM = 16384;
+  var MAX_BYTES = 25 * 1024 * 1024;
+
+  var state = {
+    file: null, bitmap: null, ow: 0, oh: 0, ratio: 1,
+    blob: null, outW: 0, outH: 0, busy: false,
+    mode: "quality",
+    beforeURL: null, afterURL: null, srcURL: null, openURL: null, seq: 0
+  };
+
+  /* ---------- helpers ---------- */
+
+  function bytes(n) {
+    if (!isFinite(n) || n < 0) return "—";
+    if (n < 1024) return n + " B";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(n < 10240 ? 1 : 0) + " KB";
+    return (n / (1024 * 1024)).toFixed(2) + " MB";
+  }
+
+  function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
+
+  function extFor(mime) {
+    return mime === "image/png" ? "png" : mime === "image/webp" ? "webp" : "jpg";
+  }
+
+  function labelFor(mime) {
+    return mime === "image/png" ? "PNG" : mime === "image/webp" ? "WebP" : "JPG";
+  }
+
+  function baseName(name) {
+    return (name || "image").replace(/\.[^.]+$/, "").replace(/[^\w\-. ]+/g, "").trim() || "image";
+  }
+
+  function showError(msg) {
+    els.notice.textContent = msg;
+    els.notice.classList.add("on");
+  }
+  function clearError() {
+    els.notice.textContent = "";
+    els.notice.classList.remove("on");
+  }
+
+  function markChips(pct) {
+    var chips = els.chips.querySelectorAll(".chip");
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].classList.toggle("on", Number(chips[i].dataset.pct) === pct);
+    }
+  }
+  function clearChips() {
+    var chips = els.chips.querySelectorAll(".chip");
+    for (var i = 0; i < chips.length; i++) chips[i].classList.remove("on");
+  }
+
+  function paintRange() {
+    var v = Number(els.q.value);
+    var pct = ((v - 10) / 90) * 100;
+    els.q.style.setProperty("--fill", pct + "%");
+    els.qVal.textContent = v + "%";
+  }
+
+  /* ---------- file loading ---------- */
+
+  function loadFile(file) {
+    clearError();
+    if (!file) return;
+    if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(file.name)) {
+      showError("That file is not an image. Please choose a JPG, PNG, WebP or GIF file.");
+      return;
+    }
+    if (file.size > MAX_BYTES) {
+      showError("That image is " + bytes(file.size) + ". The limit is 25 MB — please pick a smaller file.");
+      return;
+    }
+    readImage(file);
+  }
+
+  function imageFromElement(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var im = new Image();
+      im.onload = function () {
+        if (!im.naturalWidth || !im.naturalHeight) { URL.revokeObjectURL(url); reject(new Error("empty")); return; }
+        im.__objectURL = url;
+        resolve(im);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); reject(new Error("decode")); };
+      im.src = url;
+    });
+  }
+
+  // Read the first bytes to learn the real format: a file extension can lie.
+  function sniffHeader(b) {
+    var r = { fmt: "", w: 0, h: 0, hex: "", chunk: "" };
+    if (!b || b.length < 12) return r;
+    function u32(o) { return ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]) >>> 0; }
+    var parts = [];
+    for (var i = 0; i < Math.min(16, b.length); i++) parts.push(("0" + b[i].toString(16)).slice(-2).toUpperCase());
+    r.hex = parts.join(" ");
+    r.chunk = String.fromCharCode(b[12], b[13], b[14], b[15]);
+
+    if (b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47) {
+      if (r.chunk === "CgBI") { r.fmt = "CgBI"; return r; }        // Apple-optimised PNG
+      if (r.chunk !== "IHDR") { r.fmt = "PNG?"; return r; }          // header is damaged
+      r.fmt = "PNG";
+      if (b.length >= 24) { r.w = u32(16); r.h = u32(20); }
+      return r;
+    }
+    if (b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF) { r.fmt = "JPEG"; return r; }
+    if (b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46) { r.fmt = "GIF"; return r; }
+    if (b[0] === 0x42 && b[1] === 0x4D) { r.fmt = "BMP"; return r; }
+    if (b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57) { r.fmt = "WEBP"; return r; }
+    if (b[4] === 0x66 && b[5] === 0x74 && b[6] === 0x79 && b[7] === 0x70) {
+      var brand = String.fromCharCode(b[8], b[9], b[10], b[11]).toLowerCase();
+      if (/heic|heix|hevc|heim|heis|mif1|msf1/.test(brand)) { r.fmt = "HEIC"; return r; }
+      if (/avif|avis/.test(brand)) { r.fmt = "AVIF"; return r; }
+      r.fmt = brand.toUpperCase();
+      return r;
+    }
+    if ((b[0] === 0x49 && b[1] === 0x49) || (b[0] === 0x4D && b[1] === 0x4D)) { r.fmt = "TIFF"; return r; }
+    return r;
+  }
+
+  async function sniffFile(file) {
+    try {
+      var buf = await file.slice(0, 32).arrayBuffer();
+      return sniffHeader(new Uint8Array(buf));
+    } catch (e) { return { fmt: "", w: 0, h: 0, hex: "", chunk: "" }; }
+  }
+
+  /* ---------- built-in PNG repair decoder ----------
+     Some PNG files have a readable header but damaged or unusual chunks, and every
+     browser decoder refuses them. This reads the chunks itself, inflates the pixel
+     data and paints it, so the picture can still be opened. */
+
+  function paeth(a, b, c) {
+    var p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c);
+    if (pa <= pb && pa <= pc) return a;
+    return pb <= pc ? b : c;
+  }
+
+  function readPngChunks(bytes) {
+    var res = { ihdr: null, plte: null, trns: null, idat: [], truncated: false };
+    var sig = [137, 80, 78, 71, 13, 10, 26, 10];
+    if (bytes.length < 16) return res;
+    for (var i = 0; i < 8; i++) if (bytes[i] !== sig[i]) return res;
+
+    var p = 8;
+    while (p + 8 <= bytes.length) {
+      var len = ((bytes[p] << 24) | (bytes[p + 1] << 16) | (bytes[p + 2] << 8) | bytes[p + 3]) >>> 0;
+      var type = String.fromCharCode(bytes[p + 4], bytes[p + 5], bytes[p + 6], bytes[p + 7]);
+      var start = p + 8;
+      var end = start + len;
+      if (end > bytes.length) { end = bytes.length; res.truncated = true; }
+      var data = bytes.subarray(start, end);
+
+      if (type === "IHDR" && data.length >= 13) {
+        res.ihdr = {
+          w: ((data[0] << 24) | (data[1] << 16) | (data[2] << 8) | data[3]) >>> 0,
+          h: ((data[4] << 24) | (data[5] << 16) | (data[6] << 8) | data[7]) >>> 0,
+          depth: data[8], color: data[9], interlace: data[12]
+        };
+      } else if (type === "PLTE") {
+        res.plte = data;
+      } else if (type === "tRNS") {
+        res.trns = data;
+      } else if (type === "IDAT") {
+        res.idat.push(data);
+      } else if (type === "IEND") {
+        break;
+      }
+      if (len > bytes.length) break;
+      p = end + 4; // skip the CRC
+    }
+    return res;
+  }
+
+  function unfilterRows(raw, w, h, bpp, rowBytes) {
+    var out = new Uint8Array(rowBytes * h);
+    var pos = 0;
+    for (var y = 0; y < h; y++) {
+      if (pos >= raw.length) break;
+      var ft = raw[pos++];
+      var row = y * rowBytes;
+      var prev = row - rowBytes;
+      for (var x = 0; x < rowBytes; x++) {
+        if (pos + x >= raw.length) break;
+        var v = raw[pos + x];
+        var a = x >= bpp ? out[row + x - bpp] : 0;
+        var b = y > 0 ? out[prev + x] : 0;
+        var c = (x >= bpp && y > 0) ? out[prev + x - bpp] : 0;
+        if (ft === 1) v += a;
+        else if (ft === 2) v += b;
+        else if (ft === 3) v += (a + b) >> 1;
+        else if (ft === 4) v += paeth(a, b, c);
+        out[row + x] = v & 0xff;
+      }
+      pos += rowBytes;
+    }
+    return out;
+  }
+
+  function pngToRGBA(px, w, h, depth, color, plte, trns) {
+    var rgba = new Uint8ClampedArray(w * h * 4);
+    var i, o, x, y, v, idx;
+
+    if (color === 3) { // palette
+      var entries = plte ? Math.floor(plte.length / 3) : 0;
+      var bitsPerPx = depth;
+      var rowBytes = Math.ceil((w * bitsPerPx) / 8);
+      for (y = 0; y < h; y++) {
+        for (x = 0; x < w; x++) {
+          if (bitsPerPx === 8) {
+            idx = px[y * rowBytes + x];
+          } else {
+            var bitPos = x * bitsPerPx;
+            var byteVal = px[y * rowBytes + (bitPos >> 3)];
+            var shift = 8 - bitsPerPx - (bitPos & 7);
+            idx = (byteVal >> shift) & ((1 << bitsPerPx) - 1);
+          }
+          o = (y * w + x) * 4;
+          if (idx < entries) {
+            rgba[o] = plte[idx * 3];
+            rgba[o + 1] = plte[idx * 3 + 1];
+            rgba[o + 2] = plte[idx * 3 + 2];
+            rgba[o + 3] = (trns && idx < trns.length) ? trns[idx] : 255;
+          } else { rgba[o + 3] = 0; }
+        }
+      }
+      return rgba;
+    }
+
+    var chans = color === 0 ? 1 : color === 2 ? 3 : color === 4 ? 2 : 4;
+    var step = depth === 16 ? 2 : 1;
+    var pixelBytes = chans * step;
+
+    for (y = 0; y < h; y++) {
+      for (x = 0; x < w; x++) {
+        i = (y * w + x) * pixelBytes;
+        o = (y * w + x) * 4;
+        if (chans === 1) {
+          v = px[i];
+          rgba[o] = rgba[o + 1] = rgba[o + 2] = v;
+          rgba[o + 3] = 255;
+        } else if (chans === 2) {
+          v = px[i];
+          rgba[o] = rgba[o + 1] = rgba[o + 2] = v;
+          rgba[o + 3] = px[i + step];
+        } else if (chans === 3) {
+          rgba[o] = px[i]; rgba[o + 1] = px[i + step]; rgba[o + 2] = px[i + 2 * step]; rgba[o + 3] = 255;
+        } else {
+          rgba[o] = px[i]; rgba[o + 1] = px[i + step]; rgba[o + 2] = px[i + 2 * step]; rgba[o + 3] = px[i + 3 * step];
+        }
+      }
+    }
+    return rgba;
+  }
+
+  async function inflateTolerant(zdata) {
+    async function readAll(bytes, format) {
+      var out = [], total = 0, failed = false;
+      try {
+        var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream(format));
+        var reader = stream.getReader();
+        while (true) {
+          var r;
+          try { r = await reader.read(); } catch (e) { failed = true; break; }
+          if (r.done) break;
+          out.push(r.value);
+          total += r.value.length;
+          if (total > 400 * 1024 * 1024) break;
+        }
+      } catch (e) { failed = true; }
+      var merged = new Uint8Array(total), off = 0;
+      for (var i = 0; i < out.length; i++) { merged.set(out[i], off); off += out[i].length; }
+      return merged;
+    }
+
+    var best = await readAll(zdata, "deflate");
+    if (best.length >= 64) return best;
+
+    // zlib wrapper damaged: strip the 2-byte header and 4-byte checksum, try raw deflate
+    if (zdata.length > 8) {
+      var alt = await readAll(zdata.subarray(2, zdata.length - 4), "deflate-raw");
+      if (alt.length > best.length) best = alt;
+      var alt2 = await readAll(zdata.subarray(2), "deflate-raw");
+      if (alt2.length > best.length) best = alt2;
+    }
+    return best;
+  }
+
+  async function decodePngRepair(file) {
+    if (typeof DecompressionStream !== "function") throw new Error("no-inflate");
+    var bytes = new Uint8Array(await file.arrayBuffer());
+    var png = readPngChunks(bytes);
+    var h = png.ihdr;
+    if (!h || !png.idat.length) throw new Error("no-header");
+    if (h.interlace !== 0) throw new Error("interlaced");
+    if (!h.w || !h.h || h.w > 20000 || h.h > 20000) throw new Error("bad-size");
+    if (h.color !== 0 && h.color !== 2 && h.color !== 3 && h.color !== 4 && h.color !== 6) throw new Error("bad-colour");
+
+    var total = 0, k;
+    for (k = 0; k < png.idat.length; k++) total += png.idat[k].length;
+    var zdata = new Uint8Array(total);
+    var off = 0;
+    for (k = 0; k < png.idat.length; k++) { zdata.set(png.idat[k], off); off += png.idat[k].length; }
+
+    // Inflate, keeping whatever data arrives before an error: a damaged zlib
+    // checksum or a cut-off stream still leaves the top of the picture usable.
+    var raw = await inflateTolerant(zdata);
+    if (!raw || raw.length < 64) throw new Error("bad-compression");
+
+    var chans = h.color === 0 ? 1 : h.color === 2 ? 3 : h.color === 3 ? 1 : h.color === 4 ? 2 : 4;
+    var bpp = Math.max(1, Math.ceil((chans * h.depth) / 8));
+    var rowBytes = Math.ceil((h.w * chans * h.depth) / 8);
+    if (raw.length < (rowBytes + 1) * 2) throw new Error("too-little-data");
+
+    var rowsAvailable = Math.floor(raw.length / (rowBytes + 1));
+    var px = unfilterRows(raw, h.w, h.h, bpp, rowBytes);
+    var rgba = pngToRGBA(px, h.w, h.h, h.depth, h.color, png.plte, png.trns);
+
+    var canvas = document.createElement("canvas");
+    canvas.width = h.w; canvas.height = h.h;
+    var ctx = canvas.getContext("2d");
+    var img = ctx.createImageData(h.w, h.h);
+    img.data.set(rgba);
+    ctx.putImageData(img, 0, 0);
+    canvas.__repaired = true;
+    canvas.__partial = rowsAvailable < h.h;
+    canvas.__rows = rowsAvailable;
+    return canvas;
+  }
+
+  // Try every decoder the browser has. One attempt failing must not stop the next:
+  // some browsers reject createImageBitmap() for files an <img> can still render.
+  async function decodeImage(file, info) {
+    var steps = [];
+    // the plain <img> element first: it is the oldest, most widely supported
+    // decoder, and the one that works in every browser and in-app viewer
+    steps.push({ run: function () { return imageFromElement(file); } });
+    if (typeof createImageBitmap === "function") {
+      steps.push({ run: function () { return createImageBitmap(file, { imageOrientation: "from-image" }); } });
+      steps.push({ run: function () { return createImageBitmap(file); } });
+    }
+
+    // last resort for a very large picture: let the browser scale it while decoding
+    if (typeof createImageBitmap === "function" && info && info.w && info.h && Math.max(info.w, info.h) > 8192) {
+      steps.push({
+        resized: true,
+        run: function () {
+          var s = 8192 / Math.max(info.w, info.h);
+          return createImageBitmap(file, {
+            resizeWidth: Math.max(1, Math.round(info.w * s)),
+            resizeHeight: Math.max(1, Math.round(info.h * s)),
+            resizeQuality: "high"
+          });
+        }
+      });
+    }
+
+    // last attempt for PNG files the browser refuses: decode the chunks ourselves
+    if (info && (info.fmt === "PNG" || info.fmt === "PNG?") && typeof DecompressionStream === "function") {
+      steps.push({ repaired: true, run: function () { return decodePngRepair(file); } });
+    }
+
+    for (var i = 0; i < steps.length; i++) {
+      try {
+        var r = await steps[i].run();
+        if (r && (r.naturalWidth || r.width) && (r.naturalHeight || r.height)) {
+          return { bitmap: r, reduced: !!steps[i].resized, repaired: !!steps[i].repaired, partial: !!r.__partial };
+        }
+      } catch (e) { /* try the next decoder */ }
+    }
+    throw new Error("decode-failed");
+  }
+
+  function describeFile(file) {
+    var name = file.name || "image";
+    var m = name.match(/\.([a-z0-9]+)$/i);
+    if (m) return m[1].toUpperCase();
+    return (file.type || "unknown").replace("image/", "").toUpperCase();
+  }
+
+  function decodeErrorMessage(file, info) {
+    var kind = describeFile(file);
+    var name = file.name || "this image";
+    var real = (info && info.fmt) || "";
+    var dims = info && info.w && info.h ? info.w + " \u00d7 " + info.h + " px" : "";
+    var tooBig = info && info.w && info.h && Math.max(info.w, info.h) > 8192;
+
+    if (real === "HEIC" || (/^(heic|heif)$/i.test(kind) && !real)) {
+      return "\u201C" + name + "\u201D is an iPhone HEIC photo" + (real === "HEIC" && kind !== "HEIC" ? " (whatever its name says)" : "") +
+        ", and browsers cannot open HEIC. On the iPhone use Settings \u2192 Camera \u2192 Formats \u2192 Most Compatible (JPEG), or convert the photo to JPG and add it again.";
+    }
+    if (real === "AVIF") {
+      return "\u201C" + name + "\u201D is an AVIF image, which this browser version cannot open. Update Chrome or Safari, or save the picture as JPG and add it again.";
+    }
+    if (real === "CgBI") {
+      return "\u201C" + name + "\u201D is an Apple-optimised PNG (a CgBI file), which browsers cannot open. Open it in your Photos app and save or export it as JPG, then add it again.";
+    }
+    if (real === "PNG?") {
+      return "\u201C" + name + "\u201D starts like a PNG but its header is damaged \u2014 it says \u201C" + (info.chunk || "?") + "\u201D where \u201CIHDR\u201D should be, so the file was not saved completely. First bytes: " + (info.hex || "unreadable") + ". Save it again from the app you got it from, or export it as JPG and add it again.";
+    }
+    if (real === "TIFF") {
+      return "\u201C" + name + "\u201D is a TIFF image, which browsers cannot open. Save it as JPG from your Photos app and add it again.";
+    }
+    if (real === "SVG" || /^svg$/i.test(kind)) {
+      return "\u201C" + name + "\u201D is an SVG vector file. This tool resizes photos and bitmaps \u2014 please add a JPG, PNG or WebP instead.";
+    }
+    if (real && real !== kind && !(real === "JPEG" && kind === "JPG")) {
+      return "\u201C" + name + "\u201D is named ." + kind.toLowerCase() + " but the file inside is " + real + ". Rename it to ." + real.toLowerCase() + " or save it as JPG and add it again.";
+    }
+    return "\u201C" + name + "\u201D could not be opened (" + kind + ", " + bytes(file.size) + ")." +
+      (dims ? " It reports " + dims + "." : "") +
+      (tooBig ? " That is larger than a browser can decode at full size."
+              : real === "PNG" && typeof DecompressionStream !== "function"
+                  ? " This browser is too old for the built-in PNG repair \u2014 open the page in the latest Chrome or Safari and try again."
+              : real === "PNG" ? " The picture data inside it is damaged, so even the built-in repair could not rebuild it \u2014 export the picture again from the app it came from, or save it as JPG."
+              : " The file looks incomplete \u2014 download or export it again, or save it as JPG in your Photos app.") +
+      " Please send me this message if it keeps happening.";
+  }
+
+  async function readImage(file) {
+    var info = await sniffFile(file);
+    var bitmap, reduced = false, repaired = false, partial = false;
+    try {
+      var decoded = await decodeImage(file, info);
+      bitmap = decoded.bitmap;
+      reduced = decoded.reduced;
+      repaired = decoded.repaired;
+      partial = !!decoded.partial;
+    } catch (err) {
+      showError(decodeErrorMessage(file, info));
+      return;
+    }
+
+    try {
+      if (state.bitmap && typeof state.bitmap.close === "function") state.bitmap.close();
+      if (state.srcURL) URL.revokeObjectURL(state.srcURL);
+      state.srcURL = bitmap.__objectURL || null;
+      state.bitmap = bitmap;
+      state.file = file;
+      state.ow = bitmap.naturalWidth || bitmap.width;
+      state.oh = bitmap.naturalHeight || bitmap.height;
+      state.ratio = state.ow / state.oh;
+
+      if (state.beforeURL) URL.revokeObjectURL(state.beforeURL);
+      state.beforeURL = URL.createObjectURL(file);
+      els.beforeImg.src = state.beforeURL;
+
+      els.beforeMeta.innerHTML = "<span><b>" + state.ow + " × " + state.oh + "</b> px</span><span>" + bytes(file.size) + "</span><span>" + (file.type || "image").replace("image/", "").toUpperCase() + "</span>" +
+        (reduced ? "<span style='color:#b45309'>loaded at 8192 px (very large image)</span>" : "") +
+        (repaired ? "<span style='color:#b45309'>repaired" + (partial ? " (only part of the picture could be recovered)" : "") + "</span>" : "");
+      els.beforeBadge.textContent = "Original";
+
+      // sensible defaults: 50% scale, keep the file's own format when it is one we can export
+      var startPct = 50;
+      els.w.value = Math.max(1, Math.round(state.ow * startPct / 100));
+      els.h.value = Math.max(1, Math.round(state.oh * startPct / 100));
+      markChips(startPct);
+
+      var t = file.type;
+      els.fmt.value = (t === "image/png" || t === "image/webp") ? t : "image/jpeg";
+      syncQualityUI();
+
+      els.upload.style.display = "none";
+      els.workspace.classList.add("on");
+      await render();
+    } catch (err) {
+      showError("The image opened, but this browser could not draw it (" + (err && err.message ? err.message : "unknown error") + "). Try another image or another browser.");
+    }
+  }
+
+  /* ---------- rendering ---------- */
+
+  function currentDims() {
+    var w = Math.round(Number(els.w.value));
+    var h = Math.round(Number(els.h.value));
+    if (!isFinite(w) || w < 1) w = state.ow;
+    if (!isFinite(h) || h < 1) h = state.oh;
+    return { w: clamp(w, 1, MAX_DIM), h: clamp(h, 1, MAX_DIM) };
+  }
+
+  function drawResized(src, tw, th, fillWhite) {
+    var cur = src, cw = src.width, ch = src.height;
+
+    // step down in halves for a much cleaner large reduction
+    while (cw > tw * 2 && ch > th * 2) {
+      var nw = Math.max(tw, Math.floor(cw / 2));
+      var nh = Math.max(th, Math.floor(ch / 2));
+      var c = document.createElement("canvas");
+      c.width = nw; c.height = nh;
+      var cx = c.getContext("2d");
+      cx.imageSmoothingEnabled = true;
+      cx.imageSmoothingQuality = "high";
+      cx.drawImage(cur, 0, 0, cw, ch, 0, 0, nw, nh);
+      cur = c; cw = nw; ch = nh;
+    }
+
+    var out = document.createElement("canvas");
+    out.width = tw; out.height = th;
+    var ctx = out.getContext("2d");
+    if (fillWhite) { ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, tw, th); }
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(cur, 0, 0, cw, ch, 0, 0, tw, th);
+    return out;
+  }
+
+  function toBlob(canvas, mime, quality) {
+    return new Promise(function (res, rej) {
+      if (canvas.toBlob) {
+        canvas.toBlob(function (b) { b ? res(b) : rej(new Error("encode")); }, mime, quality);
+      } else {
+        try {
+          var data = canvas.toDataURL(mime, quality);
+          var bin = atob(data.split(",")[1]);
+          var arr = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          res(new Blob([arr], { type: mime }));
+        } catch (e) { rej(e); }
+      }
+    });
+  }
+
+  var timer = null;
+  function scheduleRender() {
+    clearTimeout(timer);
+    timer = setTimeout(render, state.mode === "size" ? 420 : 160);
+  }
+
+  /* ---------- fit to a target file size ---------- */
+
+  function targetBytes() {
+    var raw = String(els.tsize.value).replace(/\s/g, "").replace(",", ".");
+    var n = parseFloat(raw);
+    var unit = Number(els.tunit.value) || 1024;
+    if (!isFinite(n) || n <= 0) return 0;
+    var b = Math.round(n * unit);
+    if (b < 1024) return 0;                    // under 1 KB is not a usable target
+    if (b > 100 * 1024 * 1024) return 0;       // over 100 MB
+    return b;
+  }
+
+  // Highest quality whose encoded size is still at or below the target.
+  async function searchQuality(canvas, mime, target) {
+    var top = await toBlob(canvas, mime, 0.95);
+    if (top.size <= target) return { blob: top, q: 0.95 };
+    var bottom = await toBlob(canvas, mime, 0.05);
+    if (bottom.size > target) return null;     // even the worst quality is too big
+
+    var lo = 0.05, hi = 0.95, best = { blob: bottom, q: 0.05 };
+    for (var i = 0; i < 7; i++) {
+      var mid = (lo + hi) / 2;
+      var b = await toBlob(canvas, mime, mid);
+      if (b.size <= target) { best = { blob: b, q: mid }; lo = mid; } else { hi = mid; }
+    }
+    return best;
+  }
+
+  // Lower quality first; if that is not enough, shrink the pixels until the file fits.
+  async function fitToTarget(src, w0, h0, mime, target) {
+    var w = w0, h = h0, last = null, rounds = 0;
+
+    while (rounds < 8) {
+      rounds++;
+      var canvas = drawResized(src, w, h, mime === "image/jpeg");
+
+      if (mime === "image/png") {
+        var png = await toBlob(canvas, mime);
+        last = { blob: png, w: w, h: h, q: null };
+        if (png.size <= target) return last;
+      } else {
+        var found = await searchQuality(canvas, mime, target);
+        if (found) return { blob: found.blob, w: w, h: h, q: Math.max(5, Math.round(found.q * 100)) };
+        last = { blob: await toBlob(canvas, mime, 0.05), w: w, h: h, q: 5 };
+      }
+
+      var factor = Math.sqrt(target / last.blob.size) * 0.94;
+      if (!isFinite(factor) || factor <= 0) factor = 0.5;
+      factor = Math.min(0.92, Math.max(0.25, factor));
+      var nw = Math.max(16, Math.floor(w * factor));
+      var nh = Math.max(16, Math.floor(h * factor));
+      if (nw === w && nh === h) break;
+      w = nw; h = nh;
+    }
+    return last;
+  }
+
+  async function render() {
+    if (!state.bitmap) return;
+    if (state.busy) { state.queued = true; return; } // re-run once the current pass ends
+    state.busy = true;
+    state.queued = false;
+
+    try {
+      var d = currentDims();
+      var mime = els.fmt.value;
+      var blob, outW = d.w, outH = d.h;
+
+      if (state.mode === "size") {
+        var target = targetBytes();
+        if (!target) {
+          els.fitLine.textContent = "Type a size between 1 KB and 100 MB.";
+          els.fitLine.className = "fit-line warn";
+          els.dl.disabled = true;
+          els.saveBtn.disabled = true;
+          return;
+        }
+        els.barInfo.textContent = "Fitting the file to " + bytes(target) + "…";
+        var fit = await fitToTarget(state.bitmap, d.w, d.h, mime, target);
+        if (!fit) {
+          showError("Could not fit this image into " + bytes(target) + ". Try a larger target or a smaller width and height.");
+          return;
+        }
+        blob = fit.blob; outW = fit.w; outH = fit.h;
+        var shownQ = fit.q ? Math.max(10, fit.q) : 0;
+        if (fit.q) { els.q.value = shownQ; els.qnum.value = shownQ; paintRange(); }
+        if (state.mode !== "size") return; // the user switched mode while fitting
+
+        if (blob.size > target * 1.02) {
+          els.fitLine.textContent = "Cannot reach " + bytes(target) + ". The smallest possible here is " + bytes(blob.size) + " at " + outW + " × " + outH + " px.";
+          els.fitLine.className = "fit-line warn";
+        } else {
+          els.fitLine.textContent = "Fits " + bytes(target) + " at " + outW + " × " + outH + " px" +
+            (fit.q ? " · quality " + shownQ + "%" + (fit.q >= 95 ? " (highest)" : "") : " (PNG, size reduced)") +
+            " · " + bytes(blob.size);
+          els.fitLine.className = "fit-line";
+        }
+      } else {
+        els.fitLine.textContent = "";
+        els.fitLine.className = "fit-line";
+        var q = clamp(Number(els.q.value), 10, 100) / 100;
+        var canvas = drawResized(state.bitmap, d.w, d.h, mime === "image/jpeg");
+        blob = await toBlob(canvas, mime, mime === "image/png" ? undefined : q);
+      }
+
+      if (state.afterURL) URL.revokeObjectURL(state.afterURL);
+      state.afterURL = URL.createObjectURL(blob);
+      els.afterImg.src = state.afterURL;
+
+      state.blob = blob;
+      state.outW = outW;
+      state.outH = outH;
+
+      var saved = state.file ? Math.round((1 - blob.size / state.file.size) * 100) : 0;
+      els.afterMeta.innerHTML = "<span><b>" + outW + " × " + outH + "</b> px</span><span>" + bytes(blob.size) + "</span><span>" + labelFor(mime) + "</span>";
+      els.afterBadge.textContent = saved > 0 ? saved + "% smaller" : (saved < 0 ? Math.abs(saved) + "% larger" : "Same size");
+      els.afterBadge.className = "pbadge" + (saved > 0 ? " save" : "");
+
+      els.barInfo.innerHTML = "<strong>" + outW + " × " + outH + "</strong> · " + labelFor(mime) + " · " + bytes(blob.size) +
+        (state.file ? " &nbsp;<span style='color:#94a3b8'>from " + bytes(state.file.size) + "</span>" : "");
+      els.dl.disabled = false;
+      els.saveBtn.disabled = false;
+    } catch (err) {
+      showError("Could not process this image at that size. Try a smaller width and height.");
+      els.barInfo.textContent = "Resize failed";
+    } finally {
+      state.busy = false;
+      if (state.queued) { state.queued = false; render(); }
+    }
+  }
+
+  /* ---------- controls ---------- */
+
+  function syncHeightFromWidth() {
+    if (!state.bitmap) return;
+    var w = clamp(Math.round(Number(els.w.value)) || 1, 1, MAX_DIM);
+    els.w.value = w;
+    if (els.lock.checked) els.h.value = clamp(Math.round(w / state.ratio), 1, MAX_DIM);
+  }
+
+  function syncWidthFromHeight() {
+    if (!state.bitmap) return;
+    var h = clamp(Math.round(Number(els.h.value)) || 1, 1, MAX_DIM);
+    els.h.value = h;
+    if (els.lock.checked) els.w.value = clamp(Math.round(h * state.ratio), 1, MAX_DIM);
+  }
+
+  function syncQualityUI() {
+    var isPng = els.fmt.value === "image/png";
+    var isSize = state.mode === "size";
+    els.q.disabled = isPng || isSize;
+    els.qnum.disabled = isPng || isSize;
+    els.qHint.textContent = isPng
+      ? "PNG is lossless, so the quality setting does not apply. Use JPG or WebP for smaller files."
+      : "Lower quality means a smaller file. Use 70–85% for a good balance on photos.";
+  }
+
+  function setMode(m) {
+    state.mode = m;
+    var btns = els.modeSeg.querySelectorAll(".seg-btn");
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].dataset.mode === m;
+      btns[i].classList.toggle("on", on);
+      btns[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    els.qualityBox.hidden = m === "size";
+    els.targetBox.hidden = m !== "size";
+    els.qVal.style.display = m === "size" ? "none" : "";
+    els.qLabel.textContent = m === "size" ? "Quality (auto)" : "Quality";
+    els.fitLine.textContent = "";
+    els.fitLine.className = "fit-line";
+    syncQualityUI();
+    if (state.bitmap) render();
+  }
+
+  els.modeSeg.addEventListener("click", function (e) {
+    var b = e.target.closest(".seg-btn");
+    if (b) setMode(b.dataset.mode);
+  });
+  els.tsize.addEventListener("input", function () { if (state.mode === "size") scheduleRender(); });
+  els.tunit.addEventListener("change", function () { if (state.mode === "size") render(); });
+
+  els.w.addEventListener("input", function () { clearChips(); syncHeightFromWidth(); scheduleRender(); });
+  els.w.addEventListener("blur", function () { if (state.bitmap) { els.w.value = currentDims().w; } });
+  els.h.addEventListener("input", function () { clearChips(); syncWidthFromHeight(); scheduleRender(); });
+  els.h.addEventListener("blur", function () { if (state.bitmap) { els.h.value = currentDims().h; } });
+
+  els.fmt.addEventListener("change", function () { syncQualityUI(); render(); });
+  els.q.addEventListener("input", function () {
+    els.qnum.value = els.q.value;
+    paintRange();
+    scheduleRender();
+  });
+  els.qnum.addEventListener("input", function () {
+    var v = clamp(Math.round(Number(els.qnum.value)) || 82, 10, 100);
+    els.q.value = v;
+    paintRange();
+    scheduleRender();
+  });
+  els.qnum.addEventListener("blur", function () {
+    els.qnum.value = clamp(Math.round(Number(els.qnum.value)) || 82, 10, 100);
+  });
+
+  els.lock.addEventListener("change", function () {
+    if (els.lock.checked) { syncHeightFromWidth(); render(); }
+  });
+
+  els.chips.addEventListener("click", function (e) {
+    var chip = e.target.closest(".chip");
+    if (!chip || !state.bitmap) return;
+    var pct = Number(chip.dataset.pct);
+    els.w.value = Math.max(1, Math.round(state.ow * pct / 100));
+    els.h.value = Math.max(1, Math.round(state.oh * pct / 100));
+    markChips(pct);
+    render();
+  });
+
+  els.reset.addEventListener("click", function () {
+    if (!state.bitmap) return;
+    els.w.value = state.ow;
+    els.h.value = state.oh;
+    clearChips();
+    els.q.value = 82; els.qnum.value = 82; paintRange();
+    els.tsize.value = 100; els.tunit.value = "1024";
+    render();
+  });
+
+  function saveFileName() {
+    var mime = state.blob ? (state.blob.type || els.fmt.value) : els.fmt.value;
+    return baseName(state.file && state.file.name) + "-" + state.outW + "x" + state.outH + "." + extFor(mime);
+  }
+
+  // A file URL that belongs to the save action only, so refreshing the preview
+  // can never cancel a download that is still being written.
+  function makeSaveURL() {
+    if (!state.blob) return null;
+    if (state.openURL) URL.revokeObjectURL(state.openURL);
+    state.openURL = URL.createObjectURL(state.blob);
+    return state.openURL;
+  }
+
+  function blobToDataURL(blob) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(String(fr.result)); };
+      fr.onerror = function () { reject(new Error("read")); };
+      fr.readAsDataURL(blob);
+    });
+  }
+
+  function openSheet() {
+    if (!state.blob) {
+      els.barInfo.textContent = "Nothing to save yet — add an image first.";
+      return;
+    }
+    var url = makeSaveURL();
+    var name = saveFileName();
+    els.sheetOpen.href = url;
+    els.sheetOpen.setAttribute("download", name);
+
+    // Show the picture as a data: URL, not a blob: URL. Phone browsers allow
+    // "Download image" / "Save image" on a long press only for data: images.
+    els.sheetImg.src = url;
+    if (state.blob.size <= 6 * 1024 * 1024) {
+      blobToDataURL(state.blob).then(function (dataUrl) {
+        if (!els.sheet.hidden) els.sheetImg.src = dataUrl;
+      }).catch(function () { /* keep the blob URL */ });
+    }
+
+    els.sheet.hidden = false;
+  }
+
+  function closeSheet() { els.sheet.hidden = true; }
+
+  els.sheetClose.addEventListener("click", closeSheet);
+  els.sheet.addEventListener("click", function (e) { if (e.target === els.sheet) closeSheet(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !els.sheet.hidden) closeSheet(); });
+  els.openImg.addEventListener("click", function (e) { e.preventDefault(); openSheet(); });
+
+  // "Save to device" opens the save panel: the picture is shown large so it can be
+  // pressed and held, then saved with the phone's own menu. No share sheet.
+  els.saveBtn.addEventListener("click", function () { openSheet(); });
+
+  els.dl.addEventListener("click", function () {
+    if (!state.blob) {
+      els.barInfo.textContent = "Nothing to download yet — add an image first.";
+      return;
+    }
+    var url = makeSaveURL();
+    var name = saveFileName();
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.rel = "noopener";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 1000);
+
+    els.dlName.textContent = "Saved as " + name + ".";
+    els.dlHint.hidden = false;
+  });
+
+  /* ---------- upload wiring ---------- */
+
+  els.pick.addEventListener("click", function (e) { e.stopPropagation(); els.file.click(); });
+  els.dz.addEventListener("click", function () { els.file.click(); });
+  els.file.addEventListener("change", function () {
+    if (els.file.files && els.file.files[0]) loadFile(els.file.files[0]);
+    els.file.value = "";
+  });
+
+  ["dragenter", "dragover"].forEach(function (t) {
+    els.dz.addEventListener(t, function (e) { e.preventDefault(); els.dz.classList.add("drag"); });
+  });
+  ["dragleave", "dragend"].forEach(function (t) {
+    els.dz.addEventListener(t, function (e) { e.preventDefault(); els.dz.classList.remove("drag"); });
+  });
+  els.dz.addEventListener("drop", function (e) {
+    e.preventDefault();
+    els.dz.classList.remove("drag");
+    var dt = e.dataTransfer;
+    if (dt && dt.files && dt.files.length) loadFile(dt.files[0]);
+  });
+
+  // stop the browser from opening a dropped file outside the dropzone
+  window.addEventListener("dragover", function (e) { e.preventDefault(); });
+  window.addEventListener("drop", function (e) { e.preventDefault(); });
+
+  // paste an image straight from the clipboard
+  window.addEventListener("paste", function (e) {
+    var items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].type && items[i].type.indexOf("image/") === 0) {
+        var f = items[i].getAsFile();
+        if (f) { loadFile(f); break; }
+      }
+    }
+  });
+
+  els.again.addEventListener("click", function () {
+    els.workspace.classList.remove("on");
+    els.upload.style.display = "";
+    clearError();
+    els.file.click();
+  });
+
+  paintRange();
+  syncQualityUI();
+  window.__appReady = true;
+})();
+</script>
+</body>
+</html>
